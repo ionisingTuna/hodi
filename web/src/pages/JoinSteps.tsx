@@ -1,6 +1,6 @@
 import type { TFunction } from 'i18next'
 import { ArrowLeft, ArrowRight, Mail } from 'lucide-react'
-import type { FormEvent, ReactNode } from 'react'
+import { type FormEvent, type ReactNode, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { type CodeUse, SIGN_IN_CODE_CHARACTERS, SIGN_IN_CODE_LENGTH } from '../api.ts'
 import AgeCheckbox from '../plugins/AgeCheckbox.tsx'
@@ -9,10 +9,13 @@ import NewPasswordFields from '../ui/NewPasswordFields.tsx'
 import PinField from '../ui/PinField.tsx'
 import ProfileAvatar from '../ui/ProfileAvatar.tsx'
 import RichText from '../ui/RichText.tsx'
+import FormStatus from '../ui/FormStatus.tsx'
 import StatusLine from '../ui/StatusLine.tsx'
 import { rich } from '../ui/rich.tsx'
 import TextField from '../ui/TextField.tsx'
 import householdStyles from '../views/household/Household.module.css'
+import { EMAIL_PATTERN } from '../lib/email.ts'
+import { showAccent } from '../lib/theme.ts'
 import ProfileForm from '../views/profiles/ProfileForm.tsx'
 import { Actions, StepHeader } from './SetupParts.tsx'
 import styles from './SetupPage.module.css'
@@ -35,6 +38,9 @@ const MemberRow = ({ use }: { use: Profiled }) => (
 )
 
 const ErrorLine = ({ error }: { error: string | null }) => error && <StatusLine tone="error">{rich(error)}</StatusLine>
+
+// The whole step failed (a refusal, a throttle): a box above its button, not under one field.
+const FormError = ({ error }: { error: string | null }) => error && <FormStatus tone="error">{rich(error)}</FormStatus>
 
 const NewPassword = ({ join }: { join: Join }) => (
   <NewPasswordFields
@@ -90,7 +96,7 @@ export const CodeStep = ({ join, onBack }: { join: Join; onBack: () => void }) =
           }}
           onComplete={typed => void join.check(typed)}
         />
-        <ErrorLine error={join.error} />
+        <FormError error={join.error} />
       </div>
       <Actions onBack={onBack}>
         <Next busy={busy} disabled={code.length !== SIGN_IN_CODE_LENGTH}>
@@ -119,7 +125,7 @@ export const ResetStep = ({ join, use }: { join: Join; use: Profiled }) => {
       />
       <MemberRow use={use} />
       <NewPassword join={join} />
-      <ErrorLine error={join.error} />
+      <FormError error={join.error} />
       <Actions onBack={join.back}>
         <Next busy={join.busy} disabled={!ready}>
           {t('join.reset.button')}
@@ -129,7 +135,10 @@ export const ResetStep = ({ join, use }: { join: Join; use: Profiled }) => {
   )
 }
 
-type AccountUse = Extract<CodeUse, { kind: 'invite' | 'profile' }>
+export type AccountUse = Extract<CodeUse, { kind: 'invite' | 'profile' }>
+
+// As the first install: the account, the profile for an invitation, the AI, then the recap.
+export const joinSteps = (use: AccountUse) => (use.kind === 'invite' ? 4 : 3)
 
 // The new account's e-mail and password, with the age to confirm.
 const AccountFields = ({ join }: { join: Join }) => {
@@ -148,11 +157,17 @@ const AccountFields = ({ join }: { join: Join }) => {
           autoFocus
           required
           value={fields.email}
+          aria-invalid={fields.emailError !== null}
           onChange={event => {
             fields.setEmail(event.target.value)
+            fields.setEmailError(null)
             join.setError(null)
           }}
+          onBlur={() => {
+            if (EMAIL_PATTERN.test(fields.email.trim())) void join.checkEmail()
+          }}
         />
+        <ErrorLine error={fields.emailError} />
       </label>
       <NewPassword join={join} />
       <AgeCheckbox checked={fields.age} onChange={fields.setAge} />
@@ -162,44 +177,39 @@ const AccountFields = ({ join }: { join: Join }) => {
 
 const accountTexts = (use: AccountUse, t: TFunction) => {
   if (use.kind === 'profile') {
-    return { title: t('join.profile.title'), intro: t('join.profile.intro'), button: t('join.create') }
+    return { title: t('join.profile.title'), intro: t('join.profile.intro') }
   }
   return {
     title: t('join.invite.title'),
-    intro: use.invitedBy ? t('join.invite.intro', { name: use.invitedBy.name }) : t('join.invite.introNoName'),
-    button: t('common.continue')
+    intro: use.invitedBy ? t('join.invite.intro', { name: use.invitedBy.name }) : t('join.invite.introNoName')
   }
 }
 
-// The person's new account. An invitation goes on to "Et toi, c'est qui ?".
+// The person's new account. An invitation goes on to "Et toi, c'est qui ?", a profile's code to the AI.
 export const AccountStep = ({ join, use }: { join: Join; use: AccountUse }) => {
   const { t } = useTranslation()
   const { accountReady } = join.fields
-  const total = use.kind === 'invite' ? 2 : 0
   const texts = accountTexts(use, t)
   const submit = (event: FormEvent) => {
     event.preventDefault()
     if (!accountReady) return
-    if (use.kind === 'invite') {
-      join.setError(null)
-      join.setStep('who')
-    } else void join.join()
+    void join.checkEmail(() => join.setStep(use.kind === 'invite' ? 'who' : 'ai'))
   }
   return (
     <form className={styles.form} onSubmit={submit}>
       <StepHeader
-        step={total ? 1 : 0}
-        total={total}
+        step={1}
+        total={joinSteps(use)}
         title={texts.title}
         intro={texts.intro}
         help={{ id: 'join-account', title: t('setup.account.helpTitle'), body: <p>{t('setup.account.help')}</p> }}
       />
       {use.kind === 'profile' && <MemberRow use={use} />}
       <AccountFields join={join} />
-      <ErrorLine error={join.error} />
+      <FormError error={join.error} />
       <Actions onBack={join.back}>
-        <Next busy={join.busy} disabled={!accountReady}>
-          {texts.button}
+        <Next busy={join.busy} disabled={!accountReady || join.fields.emailError !== null || join.waiting}>
+          {t('common.continue')}
         </Next>
       </Actions>
     </form>
@@ -209,15 +219,20 @@ export const AccountStep = ({ join, use }: { join: Join; use: AccountUse }) => {
 // An invitation's second step: the new adult's profile.
 export const WhoStep = ({ join }: { join: Join }) => {
   const { t } = useTranslation()
+  const { answers } = join
+  // The colour being picked is the app's at once; leaving without saving it puts back the one saved, or none.
+  const saved = answers.profile?.color ?? null
+  useEffect(() => () => showAccent(saved), [saved])
   return (
     <div className={styles.form}>
-      <StepHeader step={2} total={2} title={t('setup.profile.title')} intro={t('join.who.intro')} />
+      <StepHeader step={2} total={4} title={t('setup.profile.title')} intro={t('join.who.intro')} />
       <ProfileForm
         className={styles.profileForm}
         withHandle={{ code: join.code }}
+        initial={answers.profile ?? undefined}
         submitLabel={
           <>
-            {t('join.create')}
+            {t('common.continue')}
             <ArrowRight size={16} aria-hidden="true" />
           </>
         }
@@ -228,9 +243,16 @@ export const WhoStep = ({ join }: { join: Join }) => {
           </>
         }
         onCancel={() => join.setStep('account')}
-        onSave={draft => join.join(draft)}
+        onSave={async draft => {
+          // A photo left unchanged keeps the one already chosen.
+          const photo = draft.photo === undefined ? (answers.profile?.photo ?? null) : draft.photo
+          answers.setProfile({ ...draft, photo })
+          join.setError(null)
+          join.setStep('ai')
+        }}
+        onColor={showAccent}
       />
-      <ErrorLine error={join.error} />
+      <FormError error={join.error} />
     </div>
   )
 }

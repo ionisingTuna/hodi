@@ -80,7 +80,7 @@ const signIn = async (
     await device.getByRole('button', { name: 'Ajouter' }).click()
     await device.getByRole('textbox', { name: 'E-mail' }).fill('sam@example.com')
     await device.getByRole('textbox', { name: 'Mot de passe', exact: true }).fill(SAM_PASSWORD)
-    await device.getByRole('button', { name: 'Se connecter' }).click()
+    await device.getByRole('button', { name: 'Entrer' }).click()
     await expect(device.getByRole('button', { name: 'Sam, mon profil' })).toBeVisible()
   } else await device.getByRole('button', { name: new RegExp(name) }).click()
   return device
@@ -210,7 +210,13 @@ test('invites someone from Serveur › Comptes, who joins with the code and make
   await device.getByRole('checkbox', { name: 'J’ai au moins 13 ans' }).click()
   await next.click()
   await device.getByRole('textbox', { name: 'Prénom' }).fill('Sam')
-  await device.getByRole('button', { name: 'Créer mon compte' }).click()
+  await device.getByRole('button', { name: 'Continuer' }).click()
+  // The same last steps as the first install: Sam's own AI, then the language and the region.
+  await expect(device.getByRole('heading', { name: 'L’IA, si tu veux' })).toBeVisible()
+  await device.getByRole('radio', { name: /Sans IA/ }).check()
+  await device.getByRole('button', { name: 'Continuer' }).click()
+  await expect(device.getByText('sam@example.com', { exact: true })).toBeVisible()
+  await device.getByRole('button', { name: 'Entrer dans Hodi' }).click()
   // In, on Sam's own profile, which starts with its tour.
   await skipTour(device)
   await expect(device.getByRole('button', { name: 'Sam, mon profil' })).toBeVisible()
@@ -380,6 +386,8 @@ test('signs Zoé’s own tablet in with her username, which opens her profile on
 test('opens a parent with their Code parental, and a private profile with its password unless trusted', async ({
   browser
 }) => {
+  // Four app codes, each in its own 30 s step: the waits for them alone can take two minutes.
+  test.setTimeout(180_000)
   // Sam makes the profile private, with the password it will ask for.
   const own = await browser.newPage()
   await own.goto('/')
@@ -419,7 +427,7 @@ test('opens a parent with their Code parental, and a private profile with its pa
   await device.getByRole('button', { name: 'Ajouter' }).click()
   await device.getByRole('textbox', { name: 'E-mail' }).fill('@zoe')
   await device.getByRole('textbox', { name: 'Mot de passe', exact: true }).fill(ZOE_PASSWORD)
-  await device.getByRole('button', { name: 'Se connecter' }).click()
+  await device.getByRole('button', { name: 'Entrer' }).click()
   await expect(device.getByRole('button', { name: 'Zoé, mon profil' })).toBeVisible()
   await device.goto('/#/profiles')
   await device.getByRole('button', { name: /Alex/ }).click()
@@ -435,7 +443,7 @@ test('opens a parent with their Code parental, and a private profile with its pa
   await expect(device.getByRole('heading', { name: 'Ajouter mon compte' })).toBeVisible()
   await device.getByRole('textbox', { name: 'E-mail' }).fill('sam@example.com')
   await device.getByRole('textbox', { name: 'Mot de passe', exact: true }).fill(SAM_PASSWORD)
-  await device.getByRole('button', { name: 'Se connecter' }).click()
+  await device.getByRole('button', { name: 'Entrer' }).click()
   await expect(device.getByRole('button', { name: 'Sam, mon profil' })).toBeVisible()
 
   // Sam's private profile: the code is no way in, Sam's password is, and Sam trusts this device.
@@ -466,11 +474,13 @@ test('opens a parent with their Code parental, and a private profile with its pa
   await device.getByRole('button', { name: /Sam/ }).click()
   await expect(device.getByRole('textbox', { name: 'Mot de passe', exact: true })).toBeVisible()
 
-  // A forgotten code: Alex's password opens Alex's profile instead.
+  // A forgotten code: Alex's password opens Alex's profile instead, with Alex's app's code as Alex has two steps on.
   await device.getByRole('button', { name: 'Retour' }).click()
   await device.getByRole('button', { name: /Alex/ }).click()
   await device.getByRole('button', { name: 'Code oublié ? Le mot de passe du compte' }).click()
   await device.getByRole('textbox', { name: /mot de passe/i }).fill(PASSWORD)
+  await device.getByRole('button', { name: 'Ouvrir' }).click()
+  await device.getByLabel('Code de l’app d’authentification').fill(await appCode())
   await device.getByRole('button', { name: 'Ouvrir' }).click()
   await expect(device.getByRole('button', { name: 'Alex, mon profil' })).toBeVisible()
 
@@ -678,10 +688,10 @@ test('adds another account to « Qui lit ? » with its password, then signs each
   await other.getByRole('button', { name: 'Ajouter' }).click()
   await other.getByRole('textbox', { name: 'E-mail' }).fill('sam@example.com')
   await other.getByRole('textbox', { name: 'Mot de passe', exact: true }).fill(PASSWORD)
-  await other.getByRole('button', { name: 'Se connecter' }).click()
-  await expect(other.getByText('E-mail ou mot de passe incorrect, réessaie.')).toBeVisible()
+  await other.getByRole('button', { name: 'Entrer' }).click()
+  await expect(other.getByText('Identifiants incorrects, réessaie.')).toBeVisible()
   await other.getByRole('textbox', { name: 'Mot de passe', exact: true }).fill(SAM_PASSWORD)
-  await other.getByRole('button', { name: 'Se connecter' }).click()
+  await other.getByRole('button', { name: 'Entrer' }).click()
   await expect(other.getByRole('button', { name: 'Sam, mon profil' })).toBeVisible()
 
   // An address from before the routes were in English still opens, under its English name.

@@ -13,7 +13,7 @@ import {
 import { useProfiles } from '../../lib/profiles.ts'
 import Button from '../../ui/Button.tsx'
 import ProfileAvatar from '../../ui/ProfileAvatar.tsx'
-import StatusLine from '../../ui/StatusLine.tsx'
+import FormStatus from '../../ui/FormStatus.tsx'
 import HandleField, { useHandle } from './HandleField.tsx'
 import styles from './ProfileForm.module.css'
 import { AvatarPicker, ColorField, KindField, PhotoPicker, useProfilePhoto } from './ProfileFormParts.tsx'
@@ -50,7 +50,9 @@ interface ProfileFormProps {
   // Shown on an existing profile that is not the household's last.
   onDelete?: () => void
   // An account's own form: its identifier under the name; lockedUntil: changed less than 30 days ago.
-  withHandle?: { value?: string; lockedUntil?: number | null; code?: string }
+  withHandle?: { value?: string; lockedUntil?: number | null; code?: string; fixed?: boolean }
+  // A colour picked by hand, as it is picked: a first profile shows it as the app's at once, and the default one until.
+  onColor?: (color: ProfileColor) => void
 }
 
 interface ActionsProps {
@@ -110,7 +112,7 @@ const NameField = ({
         maxLength={MAX_PROFILE_NAME_LENGTH}
         autoComplete="off"
         autoFocus={isNew && typesAtOnce()}
-        readOnly={fixed}
+        disabled={fixed}
         required
         placeholder={t('profileForm.namePlaceholder')}
       />
@@ -193,7 +195,8 @@ const ProfileForm = ({
   onSave,
   onCancel,
   onDelete,
-  withHandle
+  withHandle,
+  onColor
 }: ProfileFormProps) => {
   const { t } = useTranslation()
   const [name, setName] = useState(profile?.name ?? initial?.name ?? '')
@@ -226,17 +229,24 @@ const ProfileForm = ({
 
   return (
     <form className={`${styles.form} ${className}`} onSubmit={submit}>
-      <div className={styles.layout}>
+      {/* The type first: a new child waits for its own interface, so nothing else is asked until then. */}
+      {kinds.length > 1 && <KindField kinds={kinds} kind={kind} color={color} soon={soon} onKind={setKind} />}
+      <div className={styles.layout} hidden={soon}>
         <ProfilePicture profile={profile} name={name} color={color} avatar={child ? avatar : null} photo={photo} />
         <div className={styles.fields}>
           <NameField name={name} isNew={!profile} fixed={nameFixed} onName={setName} />
-          {withHandle && <HandleField handle={handle} lockedUntil={withHandle.lockedUntil} />}
-          {kinds.length > 1 && <KindField kinds={kinds} kind={kind} color={color} soon={soon} onKind={setKind} />}
+          {withHandle && <HandleField handle={handle} lockedUntil={withHandle.lockedUntil} fixed={withHandle.fixed} />}
           {child && <AvatarPicker avatar={avatar} color={color} onAvatar={setAvatar} />}
-          <ColorField color={color} onColor={setColor} />
+          <ColorField
+            color={color}
+            onColor={next => {
+              setColor(next)
+              onColor?.(next)
+            }}
+          />
         </div>
       </div>
-      {error && <StatusLine tone="error">{error}</StatusLine>}
+      {error && <FormStatus tone="error">{error}</FormStatus>}
       <FormActions
         saving={saving}
         disabled={!name.trim() || soon || !handle.ready}

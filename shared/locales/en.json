@@ -37,7 +37,7 @@
     "email": "E-mail",
     "emailOrHandle": "E-mail or username",
     "password": "Password",
-    "wrongCredentials": "Wrong e-mail or password, try again.",
+    "wrongCredentials": "Wrong sign-in details, try again.",
     "failed": "Something went wrong. Try again in a moment.",
     "signingIn": "Opening…",
     "enter": "Enter",
@@ -61,15 +61,15 @@
       "introNoName": "Create your account: your e-mail and password will sign you in on each of your devices."
     },
     "profile": {
-      "title": "Last step: the profile",
+      "title": "Your profile awaits",
       "intro": "Create your account: this profile becomes yours, with its reading."
     },
     "who": {
       "intro": "Your name and colour, which others will see. You can change them in <i>My account</i>."
     },
     "age": "I am at least 13 years old",
-    "create": "Create my account",
-    "emailTaken": "This address already has an account: sign in with it.",
+    "emailTaken": "This address has an account.",
+    "handleTaken": "This username was just taken: pick another one.",
     "failed": "Your account could not be created. Try again in a moment.",
     "reset": {
       "title": "New password",
@@ -172,9 +172,10 @@
       "reporter": "Reporter",
       "scientist": "Scientist"
     },
+    "byParents": "Your parents choose your name and username.",
     "childSoon": {
       "title": "Soon, an app just for them",
-      "text": "The Child profile is on its way. Until then, choose Teen or Adult."
+      "text": "The Child profile is on its way. Until then, choose Teen."
     },
     "connect": "Connect a device",
     "handle": "Username",
@@ -323,7 +324,7 @@
     "addAccount": {
       "title": "Add my account",
       "intro": "Sign in to add an account to this device. The accounts already added to <i>Who’s in?</i> stay as they are.",
-      "submit": "Sign in",
+      "submit": "Enter",
       "recovery": "Recovery code",
       "app": "App code"
     },
@@ -746,10 +747,10 @@
     "shares": {
       "title": "Shared",
       "desktop": [
-        "What other people sent you with <i>For…</i>, for 7 days. A read or hidden article goes away. At the end of an article, react with an emoji: the sender sees it atop their Shared."
+        "What other people sent you with <i>For…</i>, for 7 days. A read article stays, greyed: <i>Hide</i> removes it. At the end of an article, react with an emoji: the sender sees it atop their Shared."
       ],
       "phone": [
-        "What other people sent you with <i>For…</i>, for 7 days. A read article, or one swiped left, goes away. At the end of an article, react with an emoji: the sender sees it atop their Shared."
+        "What other people sent you with <i>For…</i>, for 7 days. A read article stays, greyed: swipe it left to remove it. At the end of an article, react with an emoji: the sender sees it atop their Shared."
       ]
     },
     "videos": {
@@ -1678,7 +1679,8 @@
       "messageServer": "<b>{{email}}</b> and everything in it are erased at once: your profile, saved articles, reading, shares and statistics. <b>No other adult has an account on this server: the whole server is erased, every profile with it, and starts again from scratch.</b> Backup copies forget it within {{days}}.",
       "messageServerWith": "<b>{{email}}</b> and everything in it are erased at once: your profile, saved articles, reading, shares and statistics. <b>No other adult has an account on this server: the whole server is erased, the profiles of {{profiles}} with it, and starts again from scratch.</b> Backup copies forget it within {{days}}.",
       "button": "Delete",
-      "messageChildren": "<b>{{email}}</b> and everything in it are erased at once: your profile, saved articles, reading, shares and statistics. <b>You are the only parent of {{children}}: their accounts go too.</b> Backup copies forget it within {{days}}."
+      "messageChildren_one": "<b>{{email}}</b> and everything in it are erased at once: your profile, saved articles, reading, shares and statistics. <b>You are the only parent of {{children}}: their account goes too.</b> Backup copies forget it within {{days}}.",
+      "messageChildren_other": "<b>{{email}}</b> and everything in it are erased at once: your profile, saved articles, reading, shares and statistics. <b>You are the only parent of {{children}}: their accounts go too.</b> Backup copies forget it within {{days}}."
     },
     "signOutDevice": {
       "title": "Sign out {{device}}?",
@@ -2099,7 +2101,7 @@
         "blockButton": "Block",
         "confirmBlock": {
           "title": "Block this account?",
-          "message": "<b>{{email}}</b> is erased at once, as with <i>Delete</i>, and this address can never make an account on this server again. At sign-in, the person reads <i>This account was blocked on this server</i>. <b>There is no going back.</b>"
+          "message": "<b>{{email}}</b> is erased at once, as with <i>Delete</i>, and this address can make no account on this server while it is blocked. At sign-in, the person reads <i>This account was blocked on this server</i>. <b>The erased account never comes back</b>: <i>Unblock</i> only lets the address make a new one."
         }
       }
     },
@@ -2390,8 +2392,8 @@
         "textFeed": "This feed of <b>{{host}}</b> is blocked alone: the rest of the site is untouched, and nobody can add it again.",
         "erased_one": "Its source leaves every account’s list, with everything read of it on the server.",
         "erased_other": "Its {{count}} sources leave every account’s list, with everything read of them on the server.",
-        "account": "The account that added it is blocked, without you knowing which.",
-        "final": "<b>There is no going back.</b>",
+        "account": "The account that added it is erased with all it holds, and its address blocked, without you knowing which.",
+        "final": "<b>What is erased never comes back</b>: <i>Unblock</i> only lets the site be added again later.",
         "failed": "The block could not be prepared. Try again in a moment."
       }
     }
@@ -2641,7 +2643,7 @@
       "leaveText": "You no longer run <b>{{name}}</b>: their other parent keeps everything. To be a parent again, they will have to invite you.",
       "left": "You’re no longer {{name}}’s parent",
       "since": "parent since {{date}}",
-      "leaveLabel": "Stop being {{name}}’s parent"
+      "leaveLabel": "Step back as {{name}}’s parent"
     },
     "invitations": {
       "title": "{{from}} asks you to be {{name}}’s parent",
@@ -2657,7 +2659,6 @@
     "parentalCode": {
       "section": "On a shared device",
       "title": "Parental code",
-      "hintOff": "Not chosen yet",
       "hintOn": "Asked to open this profile on a shared device",
       "code": "Code",
       "codeValue": "Forgotten? The account’s password stands in",

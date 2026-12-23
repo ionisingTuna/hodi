@@ -3,7 +3,7 @@
 # ======================================================================================================================
 #
 # Every limit, duration, rate and size Hodi works with, except the ones an admin changes in Serveur (/server).
-# This file is for developers and forks: an install never needs to touch it, and every choice a household makes stays
+# This file is for developers and forks: an install never needs to touch it, and every choice a person makes stays
 # in the browser.
 #
 # How to change a value
@@ -34,9 +34,14 @@
 
 # Signing in: how many failed tries before waiting, and how long a session lasts.
 sign_in:
-  # Failed sign-ins from one device within the window, then from all devices together, before they must wait.
+  # Failed sign-ins on one account from one device within the window, before that device must wait for it.
   failures_per_client: 10
   failure_window: 15m
+  # Failed sign-ins from one network on any account, then on one account from every network: above one device's
+  # allowance, so a family behind one address is not locked out by one of its own.
+  failures_per_network: 30
+  failures_per_account: 100
+  # Tries that name no account (a code, a taken address), from every device together. They never block a sign-in.
   failures_server_wide: 100
   # Devices whose failures are remembered at once; the oldest is forgotten past this.
   tracked_clients: 10000
@@ -458,7 +463,7 @@ young:
 # 4. AI and notifications
 # ======================================================================================================================
 
-# The household's AI. Every call answers a click; nothing here makes one on its own.
+# Each account's AI. Every call answers a click; nothing here makes one on its own.
 ai:
   # Used when an account's key names no model.
   default_model: claude-haiku-5-5
@@ -696,6 +701,10 @@ app:
   search_poll_every: 2500ms
   search_polls: 8
   user_state_refresh_after: 1m
+  # While the app is on screen, « Partages » and its badge ask for new shares this often.
+  shares_refresh_every: 2m
+  # Serveur › À traiter and its badge, likewise.
+  server_inbox_refresh_every: 1m
   listen_stale_after: 10m
   # The day's summary is not asked again within this time.
   daily_summary_fresh_for: 30s

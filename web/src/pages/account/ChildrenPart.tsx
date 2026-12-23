@@ -76,7 +76,10 @@ const ChildrenPart = ({ account, onAccount }: ChildrenPartProps) => {
       <ParentInvitations
         invitations={invitations}
         onAnswered={(childId, child) => {
-          setInvitations(invitations.filter(invitation => invitation.childId !== childId))
+          const left = invitations.filter(invitation => invitation.childId !== childId)
+          setInvitations(left)
+          // The count on Mes enfants follows.
+          onAccount({ ...account, parentInvitations: left.length })
           if (child) setChildren([...children, child])
         }}
       />
@@ -90,7 +93,8 @@ const ChildrenPart = ({ account, onAccount }: ChildrenPartProps) => {
         </ul>
       )}
       <AddChildCard onAdd={() => setCreating(true)} />
-      <ParentalCodeCard account={account} onAccount={onAccount} parent={children.length > 0} />
+      {/* Only for a parent: it guards a device a child is signed in on. Once on, it stays, so it can be turned off. */}
+      {(children.length > 0 || account.parentalCode) && <ParentalCodeCard account={account} onAccount={onAccount} />}
       <CreateChildDialog
         open={creating}
         taken={children.map(child => child.color)}

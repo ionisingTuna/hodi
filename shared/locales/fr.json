@@ -37,7 +37,7 @@
     "email": "E-mail",
     "emailOrHandle": "E-mail ou identifiant",
     "password": "Mot de passe",
-    "wrongCredentials": "E-mail ou mot de passe incorrect, réessaie.",
+    "wrongCredentials": "Identifiants incorrects, réessaie.",
     "failed": "Une erreur est survenue. Réessaie dans un instant.",
     "signingIn": "Connexion…",
     "enter": "Entrer",
@@ -61,15 +61,15 @@
       "introNoName": "Crée un compte : avec un e-mail et un mot de passe, tu te connectes sur chacun des appareils."
     },
     "profile": {
-      "title": "Dernière étape : le profil",
+      "title": "Ton profil t’attend",
       "intro": "Crée un compte : ce profil y sera lié, avec ses lectures."
     },
     "who": {
       "intro": "Un prénom et une couleur, que les autres verront. Tu pourras les changer dans <i>Mon compte</i>."
     },
     "age": "J’ai au moins 13 ans",
-    "create": "Créer mon compte",
-    "emailTaken": "Cette adresse a déjà un compte : connecte-toi avec elle.",
+    "emailTaken": "Cette adresse a déjà un compte.",
+    "handleTaken": "Cet identifiant vient d’être pris : choisis-en un autre.",
     "failed": "Le compte n’a pas pu être créé. Réessaie dans un instant.",
     "reset": {
       "title": "Nouveau mot de passe",
@@ -172,9 +172,10 @@
       "reporter": "Reporter",
       "scientist": "Scientifique"
     },
+    "byParents": "Tes parents choisissent ton prénom et ton identifiant.",
     "childSoon": {
       "title": "Bientôt, une app rien que pour lui",
-      "text": "Le profil Enfant est en préparation. En attendant, choisis Ado ou Adulte."
+      "text": "Le profil Enfant est en préparation. En attendant, choisis Ado."
     },
     "connect": "Connecter un appareil",
     "handle": "Identifiant",
@@ -323,7 +324,7 @@
     "addAccount": {
       "title": "Ajouter mon compte",
       "intro": "Connecte-toi pour ajouter un compte à cet appareil. Les comptes déjà ajoutés à <i>Qui lit ?</i> restent comme ils sont.",
-      "submit": "Se connecter",
+      "submit": "Entrer",
       "recovery": "Code de secours",
       "app": "Code de l’app"
     },
@@ -746,10 +747,10 @@
     "shares": {
       "title": "Partages",
       "desktop": [
-        "Ce que d’autres personnes t’ont envoyé avec <i>Pour…</i>, pendant 7 jours. Un article lu ou masqué s’en va. En fin d’article, réagis d’un emoji : l’expéditeur le voit en haut de ses Partages."
+        "Ce que d’autres personnes t’ont envoyé avec <i>Pour…</i>, pendant 7 jours. Un article lu reste, en gris : <i>Masquer</i> l’enlève. En fin d’article, réagis d’un emoji : l’expéditeur le voit en haut de ses Partages."
       ],
       "phone": [
-        "Ce que d’autres personnes t’ont envoyé avec <i>Pour…</i>, pendant 7 jours. Un article lu, ou glissé vers la gauche, s’en va. En fin d’article, réagis d’un emoji : l’expéditeur le voit en haut de ses Partages."
+        "Ce que d’autres personnes t’ont envoyé avec <i>Pour…</i>, pendant 7 jours. Un article lu reste, en gris : glisse-le vers la gauche pour l’enlever. En fin d’article, réagis d’un emoji : l’expéditeur le voit en haut de ses Partages."
       ]
     },
     "videos": {
@@ -1678,7 +1679,8 @@
       "messageServer": "<b>{{email}}</b> et tout ce qu’il contient sont effacés tout de suite : le profil, les enregistrés, les lectures, les partages et les statistiques. <b>Aucun autre adulte n’a de compte sur ce serveur : tout le serveur est effacé, avec tous les profils, et repart de zéro.</b> Les copies de sauvegarde l’oublient au plus tard dans {{days}}.",
       "messageServerWith": "<b>{{email}}</b> et tout ce qu’il contient sont effacés tout de suite : le profil, les enregistrés, les lectures, les partages et les statistiques. <b>Aucun autre adulte n’a de compte sur ce serveur : tout le serveur est effacé, avec les profils de {{profiles}}, et repart de zéro.</b> Les copies de sauvegarde l’oublient au plus tard dans {{days}}.",
       "button": "Supprimer",
-      "messageChildren": "<b>{{email}}</b> et tout ce qu’il contient sont effacés tout de suite : le profil, les enregistrés, les lectures, les partages et les statistiques. <b>Tu es le seul parent de {{children}} : leurs comptes partent aussi.</b> Les copies de sauvegarde l’oublient au plus tard dans {{days}}."
+      "messageChildren_one": "<b>{{email}}</b> et tout ce qu’il contient sont effacés tout de suite : le profil, les enregistrés, les lectures, les partages et les statistiques. <b>Tu es le seul parent de {{children}} : son compte part aussi.</b> Les copies de sauvegarde l’oublient au plus tard dans {{days}}.",
+      "messageChildren_other": "<b>{{email}}</b> et tout ce qu’il contient sont effacés tout de suite : le profil, les enregistrés, les lectures, les partages et les statistiques. <b>Tu es le seul parent de {{children}} : leurs comptes partent aussi.</b> Les copies de sauvegarde l’oublient au plus tard dans {{days}}."
     },
     "signOutDevice": {
       "title": "Déconnecter {{device}} ?",
@@ -2099,7 +2101,7 @@
         "blockButton": "Bloquer",
         "confirmBlock": {
           "title": "Bloquer ce compte ?",
-          "message": "<b>{{email}}</b> est effacé tout de suite, comme avec <i>Supprimer</i>, et cette adresse ne pourra plus créer de compte sur ce serveur. À la connexion, la personne lit <i>Ce compte a été bloqué sur ce serveur</i>. <b>Il n’y a pas de retour en arrière.</b>"
+          "message": "<b>{{email}}</b> est effacé tout de suite, comme avec <i>Supprimer</i>, et cette adresse ne peut plus créer de compte sur ce serveur tant qu’elle est bloquée. À la connexion, la personne lit <i>Ce compte a été bloqué sur ce serveur</i>. <b>Le compte effacé ne revient pas</b> : <i>Débloquer</i> permet seulement à l’adresse d’en créer un nouveau."
         }
       }
     },
@@ -2390,8 +2392,8 @@
         "textFeed": "Ce flux de <b>{{host}}</b> est bloqué, seul : le reste du site n’est pas touché, et plus personne ne pourra l’ajouter.",
         "erased_one": "Sa source quitte les listes de tous les comptes, avec tout ce qui en a été lu sur le serveur.",
         "erased_other": "Ses {{count}} sources quittent les listes de tous les comptes, avec tout ce qui en a été lu sur le serveur.",
-        "account": "Le compte qui l’a ajoutée est bloqué, sans que tu saches lequel.",
-        "final": "<b>Il n’y a pas de retour en arrière.</b>",
+        "account": "Le compte qui l’a ajoutée est effacé avec tout ce qu’il contient, et son adresse est bloquée, sans que tu saches lequel.",
+        "final": "<b>Ce qui est effacé ne revient pas</b> : <i>Débloquer</i> permet seulement de rajouter le site plus tard.",
         "failed": "Impossible de préparer le blocage. Réessaie dans un instant."
       }
     }
@@ -2641,7 +2643,7 @@
       "leaveText": "Tu ne gères plus <b>{{name}}</b> : son autre parent garde tout. Pour redevenir parent, il faudra qu’il t’invite.",
       "left": "Tu n’es plus parent de {{name}}",
       "since": "parent depuis le {{date}}",
-      "leaveLabel": "Ne plus être parent de {{name}}"
+      "leaveLabel": "Me retirer comme parent de {{name}}"
     },
     "invitations": {
       "title": "{{from}} te demande d’être parent de {{name}}",
@@ -2657,7 +2659,6 @@
     "parentalCode": {
       "section": "Sur un appareil partagé",
       "title": "Code parental",
-      "hintOff": "Pas encore choisi",
       "hintOn": "Demandé pour ouvrir ce profil sur un appareil partagé",
       "code": "Code",
       "codeValue": "Oublié ? Le mot de passe du compte le remplace",

@@ -3,10 +3,10 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { AiProviderInfo } from '../../api.ts'
 import { LANGUAGES, LANGUAGE_NAMES, setChosenLanguage, useLanguage } from '../../lib/i18n.ts'
-import { timeZoneOffset } from '../../lib/regions.ts'
+import { timeZoneLabel, timeZoneOffset } from '../../lib/regions.ts'
 import Button from '../../ui/Button.tsx'
 import Segmented from '../../ui/Segmented.tsx'
-import StatusLine from '../../ui/StatusLine.tsx'
+import FormStatus from '../../ui/FormStatus.tsx'
 import { TimeZonePicker } from '../../views/household/RegionPickers.tsx'
 import SettingRow from '../../views/settings/SettingRow.tsx'
 import settingsStyles from '../../views/settings/Settings.module.css'
@@ -18,7 +18,8 @@ interface DoneStepProps {
   total: number
   timeZone: string
   onTimeZone: (timeZone: string) => void
-  email: string
+  // The account's line: its e-mail, and for the first install that it runs the server.
+  account: string
   profile: string
   provider: AiProviderInfo | null
   busy: boolean
@@ -27,7 +28,8 @@ interface DoneStepProps {
   onBack: () => void
 }
 
-// The recap, with the language and the time zone, before the profile reaches the server.
+// The recap, with the language and the time zone, before the profile reaches the server: the first install's last
+// step, and the one of "J'ai un code".
 const DoneStep = (props: DoneStepProps) => {
   const { t } = useTranslation()
   const [picking, setPicking] = useState(false)
@@ -55,17 +57,17 @@ const DoneStep = (props: DoneStepProps) => {
         />
         <SettingRow
           label={t('regions.timeZone')}
-          value={`${props.timeZone} · ${timeZoneOffset(props.timeZone)}`}
+          value={`${timeZoneLabel(props.timeZone)} · ${timeZoneOffset(props.timeZone)}`}
           action={{ label: t('common.change'), icon: Clock, onClick: () => setPicking(true) }}
         />
-        <SettingRow label={t('setup.done.account')} hint={t('setup.done.serverAdmin', { email: props.email })} />
+        <SettingRow label={t('setup.done.account')} hint={props.account} />
         <SettingRow label={t('setup.done.household')} hint={props.profile} />
         <SettingRow
           label={t('setup.done.ai')}
           hint={provider ? t('setup.done.keyChecked', { provider: provider.name }) : t('setup.ai.none')}
         />
       </div>
-      {props.error && <StatusLine tone="error">{props.error}</StatusLine>}
+      {props.error && <FormStatus tone="error">{props.error}</FormStatus>}
       <Actions onBack={props.onBack}>
         <Button look="primary" busy={props.busy} onClick={props.onFinish}>
           {t('setup.done.enter')}

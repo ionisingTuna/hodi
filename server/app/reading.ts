@@ -13,6 +13,7 @@ import { sourceRoutes } from '../http/source-routes.ts'
 import { sourceViewRoutes } from '../http/source-view-routes.ts'
 import { userRoutes } from '../http/user-routes.ts'
 import { mySourcesRoutes } from '../http/my-sources-routes.ts'
+import { tellOthersOfNewSource } from '../db/my-sources.ts'
 import { allSources } from '../news/catalog.ts'
 import { accountAsking } from '../http/proof.ts'
 import { SOURCE_REPORT, sourceReportKey, sourceReportNotice } from '../notices/source-report.ts'
@@ -22,7 +23,8 @@ import { withPluginFeeds } from '../plugins/feeds.ts'
 import type { Wiring } from './wiring.ts'
 
 // Each profile's own state: reading, sharing, the game and its preferences.
-const mountProfileState = (api: express.Router, { options, youthSources, session }: Wiring) => {
+const mountProfileState = (api: express.Router, wiring: Wiring) => {
+  const { options, youthSources, session } = wiring
   const { users, news, profiles, game, alerts, now } = options
   if (!users) return
   api.use(readingRoutes({ users, news, now }))
@@ -52,7 +54,8 @@ const mountProfileState = (api: express.Router, { options, youthSources, session
       users: response => users(profileIdOf(response)),
       now,
       onRead: (response, ids, readAt) => game?.recordReads(profileIdOf(response), ids, now(), readAt, readFacts),
-      lock
+      lock,
+      visible: visibleSource(wiring)
     })
   )
 }
@@ -70,6 +73,13 @@ const mountStorage = (api: express.Router, { options }: Wiring) => {
   })
 }
 
+// As GET /sources lists them: in the catalogue, or in this person's own list. A source waiting in À traiter (or
+// refused) is its readers' alone, its name and its id included.
+const visibleSource =
+  ({ options: { sources, users } }: Wiring) =>
+  (response: express.Response, id: string) =>
+    !sources?.reviews?.unlisted().has(id) || (users?.(profileIdOf(response)).sources.mine().includes(id) ?? false)
+
 // While the server validates sources, a new one waits in À traiter: only its adder reads it until the admin decides.
 const askReview = ({ options }: Wiring, sourceId: string) => {
   const reviews = options.sources?.reviews
@@ -82,8 +92,8 @@ const askReview = ({ options }: Wiring, sourceId: string) => {
 }
 
 // « Signaler »: the first report on a source since the admin's last decision waits in À traiter.
-const mountReports = (api: express.Router, { options }: Wiring) => {
-  const { sources, news, accounts, users, serverInbox, now } = options
+const mountReports = (api: express.Router, wiring: Wiring) => {
+  const { sources, news, accounts, serverInbox, now } = wiring.options
   const reports = sources?.reports
   if (!reports || !accounts) return
   api.use(
@@ -92,9 +102,7 @@ const mountReports = (api: express.Router, { options }: Wiring) => {
       reports,
       news,
       accountOf: response => accountAsking(response, accounts)?.id ?? null,
-      // As GET /sources lists them: in the catalogue, or in this person's own list.
-      visible: (response, id) =>
-        !sources.reviews?.unlisted().has(id) || (users?.(profileIdOf(response)).sources.mine().includes(id) ?? false),
+      visible: visibleSource(wiring),
       onFirst: source =>
         serverInbox?.notifier
           .tell(SOURCE_REPORT, language => sourceReportNotice(source, language), {
@@ -131,11 +139,9 @@ const mountSources = (api: express.Router, wiring: Wiring) => {
   if (!sources) return
   const reviews = sources.reviews
   // Everyone else's list hears of one more in the catalogue.
-  const toOthers = (profileId: number | null) =>
-    profiles
-      ?.list()
-      .filter(profile => profile.id !== profileId)
-      .forEach(profile => users?.(profile.id).sources.catalogueChanged(now()))
+  const toOthers = (profileId: number | null) => {
+    if (profiles && users) tellOthersOfNewSource(profiles, id => users(id).sources, profileId, now())
+  }
   api.use(
     '/sources',
     sourceRoutes({
@@ -180,7 +186,7 @@ export const mountReading = (api: express.Router, wiring: Wiring) => {
       official: sources && (() => new Set(allSources(sources.file).map(source => source.id)))
     })
   )
-  api.use(newsRoutes({ news, users, reader: wiring.reader, now }))
+  api.use(newsRoutes({ news, users, reader: wiring.reader, visible: visibleSource(wiring), now }))
   api.use(pushRoutes({ alerts, publicKey: wiring.config.vapid.publicKey }))
   api.use(aiUsageRoutes({ news, plugins }))
   mountStorage(api, wiring)

@@ -10,6 +10,8 @@ export const CONFIG_SCHEMA = {
   signIn: {
     failuresPerClient: 'count',
     failureWindow: 'duration',
+    failuresPerNetwork: 'count',
+    failuresPerAccount: 'count',
     failuresServerWide: 'count',
     trackedClients: 'count',
     secondStepWindow: 'duration',
@@ -267,6 +269,8 @@ export const CONFIG_SCHEMA = {
     searchDebounce: 'duration',
     searchMinLength: 'count',
     userStateRefreshAfter: 'duration',
+    sharesRefreshEvery: 'duration',
+    serverInboxRefreshEvery: 'duration',
     listenStaleAfter: 'duration',
     offlineKept: 'count',
     offlineStartDelay: 'duration',

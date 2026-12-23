@@ -10,6 +10,20 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
 
 ### Changed
 
+- **Joining with a code takes the same steps as the setup.** After the account and the profile come the account's own
+  AI and the last screen with the language and the time zone: the new account opens Hodi in the language it picked.
+- **A taken address is said on the account's screen** when joining with a code, under the e-mail field, as soon as
+  the field is left.
+- **A profile's type comes first** when adding a child: choosing Enfant shows only its notice, before any field is
+  filled in.
+- **Mon compte › Profil for a teen**: their photo, colour, language and time format. Their name and @username show
+  greyed, their parents' to change.
+- **Code parental shows once there is a child** in Mon compte › Mes enfants.
+- **A parent's invitation is counted on Mon compte › Mes enfants**, in the sidebar, the phone's menu and the page's
+  own sections: anything waiting for an answer shows on its menu item.
+- **A form's own refusal shows in a box above its button** (a wrong code, too many tries, a failed save), red, green,
+  yellow or blue; a field's message stays under its field. « Cette adresse a déjà un compte. » fits on one line.
+- **The setup stays in rust until the profile's colour is picked**, and the colour picked shows at once.
 - **The phone's home is one list.** Every article of the day, newest first, as in a topic, in place of a slider per
   topic. The row of topics stays at the top while the list scrolls.
 - **Mon compte › Affichage.** The theme, the text's size and hiding what was read move from Réglages to Mon compte,
@@ -36,6 +50,29 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
 
 ### Fixed
 
+- **A source someone adds stays theirs.** Other accounts' apps no longer show it in their My sources and their feed
+  until they add it from the catalogue.
+- **A source waiting for the admin's approval stays its adder's alone**: other accounts no longer get its name or its
+  id in their themes or their settings.
+- **Server › Alerts names the reported shares' row** (it showed a raw key).
+- **Deleting the account of the only parent of one child** says that one account goes too, not "their accounts".
+- **A parent who forgot their Parental code gives their authenticator app's code too**, after their password, when two-step verification is on. The password field no longer opens red after a wrong code, and it has its label.
+- **Blocking a site or an account says plainly that the account is erased**, and that _Unblock_ only lets the site or the address come back.
+- **A source report ignored by the admin comes back to To do when its reason gets more serious** (Illegal after Misleading), instead of staying quiet for 30 days.
+- **After "Too many attempts" when joining with a code, Continue stays off until the wait is over.**
+- **Shared keeps a read share, greyed**, so it can still be reported or muted; _Hide_ removes it, as in any list. A share of an article already read now shows too.
+- **A new share shows its count on Shared's menu item** while the app stays open, without a reload.
+- **Server › To do and its badge follow new requests and decisions** without a reload.
+- **On a narrow source card, Remove becomes a red round**, so it no longer covers the card's other buttons.
+- **Screen readers say the words a button shows**: the 24 h / 12 h choice and _Step back_ in a young one's parents.
+- **My account › Region names the time zone as its list does** ("Tokyo · Asia"), and says UTC for every offset.
+- **The screen stays still while signing out**, Sources included.
+- **The invite-a-parent refusal shows right under its field.**
+- **« Tu pourras le modifier le… » no longer flashes** while the @username dialog closes.
+- **A refused sign-in speaks the language shown**, even when it changed after the refusal. It now says « Identifiants
+  incorrects », for an e-mail as for a @username.
+- **Partages, Envoyer à… and their setting show for an account alone on its server**: it shares by @username.
+- **A message's icon sits on the middle of its text**, no longer a pixel low.
 - Mon compte and the catalogue’s back button returns to the screen they were opened from, not always to Réglages.
 - The dashed cards that add something (a source, a child) open with a click anywhere on them, not only on their button.
 - **Add a source › For a topic** works without AI: the topic’s first sources in the catalogue (most read, or A to Z), the AI’s below when it is set, and a link to all of them in the catalogue.
@@ -52,6 +89,13 @@ release moves them under its number and date. The plugin SDK has its own: [plugi
   file.
 - **Downloading a backup.** In Server › Backups, the browser downloads the copy itself, with its own progress,
   instead of a button that spun with no sign of progress until the whole copy was in the page.
+
+### Security
+
+- **Nobody can lock someone else out of signing in.** A failed sign-in counts against the account it names: on one
+  device, on one network across accounts (`sign_in.failures_per_network`), and on one account across networks
+  (`sign_in.failures_per_account`). There is no longer a limit shared by the whole server for sign-ins, which anyone
+  could fill on purpose. Codes and taken addresses keep their own count, which never blocks a sign-in.
 
 ## [1.0.0-beta.14] - 2026-11-24
 

@@ -7,9 +7,8 @@ import Button from './Button.tsx'
 import styles from './ConfirmDialog.module.css'
 import Dialog from './Dialog.tsx'
 import DialogActions from './DialogActions.tsx'
-import PasswordField from './PasswordField.tsx'
-import PinField from './PinField.tsx'
-import StatusLine from './StatusLine.tsx'
+import ProofFields, { type ProofError } from './ProofFields.tsx'
+import FormStatus from './FormStatus.tsx'
 import { rich } from './rich.tsx'
 
 // The question asked by askToConfirm, once for the app. Escape, the cross, "Annuler" or a click outside say no.
@@ -28,58 +27,11 @@ const ConfirmDialog = () => {
   )
 }
 
-type ProofError = 'wrongPassword' | 'wrongCode' | 'failed'
-
 // The server's refusal, as the line shown under the fields.
 const ERRORS = new Map<string | null, ProofError>([
   ['invalid_password', 'wrongPassword'],
   ['invalid_code', 'wrongCode']
 ])
-
-interface ProofFieldsProps {
-  askPassword: boolean
-  askCode: boolean
-  error: ProofError | null
-  password: string
-  code: string
-  onPassword: (password: string) => void
-  onCode: (code: string) => void
-}
-
-// The password and the authenticator code an action asks for, as the account requires.
-const ProofFields = ({ askPassword, askCode, error, password, code, onPassword, onCode }: ProofFieldsProps) => {
-  const { t } = useTranslation()
-  return (
-    <div className={styles.fields}>
-      {askPassword && (
-        <label className={styles.field}>
-          <span className={styles.label}>{t('confirm.proof.password')}</span>
-          <PasswordField
-            aria-label={t('confirm.proof.password')}
-            autoComplete="current-password"
-            autoFocus
-            required
-            invalid={error === 'wrongPassword'}
-            value={password}
-            onChange={event => onPassword(event.target.value)}
-          />
-        </label>
-      )}
-      {askCode && (
-        <PinField
-          label={t('confirm.proof.code')}
-          length={6}
-          masked={false}
-          align="start"
-          autoFocus={!askPassword}
-          state={error === 'wrongCode' ? 'wrong' : 'idle'}
-          value={code}
-          onChange={onCode}
-        />
-      )}
-    </div>
-  )
-}
 
 const Question = ({ confirmation }: { confirmation: Confirmation }) => {
   const { t } = useTranslation()
@@ -130,7 +82,7 @@ const Question = ({ confirmation }: { confirmation: Confirmation }) => {
           }}
         />
       )}
-      {error && <StatusLine tone="error">{t(`confirm.proof.${error}`)}</StatusLine>}
+      {error && <FormStatus tone="error">{t(`confirm.proof.${error}`)}</FormStatus>}
       <DialogActions>
         <Button type="button" onClick={cancelConfirmation}>
           {t('common.cancel')}
