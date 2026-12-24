@@ -1528,6 +1528,19 @@ const MIGRATIONS: string[] = [
   UPDATE sign_in_codes SET account_id = 1;
   INSERT OR IGNORE INTO plugin_ai_off (household_id, plugin_id) SELECT 1, plugin_id FROM plugin_ai_off;
   DELETE FROM plugin_ai_off WHERE household_id != 1;
+  `,
+  // Serveur › Comptes › « Dernière connexion »: kept on the account, so signing out of every device leaves it.
+  `
+  ALTER TABLE users ADD COLUMN last_seen_at INTEGER;
+  UPDATE users SET last_seen_at = (SELECT MAX(last_seen_at) FROM user_devices d WHERE d.user_id = users.id);
+  `,
+  // A reported share whose report goes with its reporter's account leaves À traiter too, rather than an empty page.
+  `
+  CREATE TRIGGER share_reports_leave_inbox AFTER DELETE ON share_reports BEGIN
+    DELETE FROM server_inbox WHERE important_key = 'share-report:' || OLD.id AND handled_at IS NULL;
+  END;
+  DELETE FROM server_inbox WHERE handled_at IS NULL AND important_key LIKE 'share-report:%'
+    AND CAST(substr(important_key, 14) AS INTEGER) NOT IN (SELECT id FROM share_reports);
   `
 ]
 

@@ -9,7 +9,7 @@
     "retry": "Réessayer",
     "none": "Aucun",
     "tryAgainSoon": "Réessaie dans un instant.",
-    "tooManyAttempts": "Trop de tentatives. Réessaie dans {{minutes}} min.",
+    "tooManyAttempts": "Trop de tentatives. Réessaie dans {{minutes}} min.",
     "unreachable": "Impossible de joindre Hodi pour le moment.",
     "help": "Aide : {{title}}",
     "licence": "Logiciel libre (AGPL-3.0)",
@@ -52,8 +52,8 @@
       "intro": "Les 8 caractères que l’admin du serveur t’a donnés, ou le lien qui va avec.",
       "label": "Code",
       "helpTitle": "D’où vient ce code ?",
-      "help": "L’admin du serveur le crée dans <i>Serveur › Comptes</i>, pour inviter quelqu’un ou pour un mot de passe oublié. Il sert une seule fois, pendant 24 h.",
-      "wrong": "Ce code ne marche pas : il a peut-être déjà servi, ou ses 24 h sont passées. Demandes-en un nouveau."
+      "help": "L’admin du serveur le crée dans <i>Serveur › Comptes</i>, pour inviter quelqu’un ou pour un mot de passe oublié. Il sert une seule fois, pendant 24 h.",
+      "wrong": "Ce code ne marche pas : il a peut-être déjà servi, ou ses 24 h sont passées. Demandes-en un nouveau."
     },
     "invite": {
       "title": "Bienvenue sur Hodi",
@@ -131,13 +131,13 @@
       "sport": "Orange",
       "music": "Violet"
     },
-    "photoTooBig": "Cette photo dépasse 20 Mo. Choisis-en une plus légère.",
+    "photoTooBig": "Cette photo dépasse 20 Mo. Choisis-en une plus légère.",
     "photoUnreadable": "Cette image ne peut pas être lue. Essaie une autre photo.",
     "saveFailed": "Le profil n’a pas pu être enregistré. Réessaie dans un instant.",
     "changePhoto": "Changer la photo",
     "addPhoto": "Ajouter une photo",
     "photoFormats": "JPEG, PNG ou WebP",
-    "photoMax": "20 Mo max",
+    "photoMax": "20 Mo max",
     "editPhoto": "Modifier",
     "removePhoto": "Retirer",
     "name": "Prénom",
@@ -180,6 +180,7 @@
     "connect": "Connecter un appareil",
     "handle": "Identifiant",
     "handleFree": "@{{handle}} est libre.",
+    "handleFreeOnce": "@{{handle}} est libre. Une fois enregistré, il ne change plus pendant 30 jours.",
     "handleTaken": "@{{handle}} est déjà pris. Essaie @{{other}}.",
     "handleRules": "3 à 20 lettres, chiffres, points ou _",
     "handleLocked": "Tu pourras le changer le {{date}}.",
@@ -286,7 +287,7 @@
     "openFailed": "Impossible d’ouvrir ce profil pour le moment.",
     "switch": "Changer de profil",
     "switchFrom": "{{name}}, changer de profil",
-    "create": "Créer un profil",
+    "create": "Ajouter un enfant",
     "yours": "{{name}}, mon profil",
     "of": "Profil de {{name}}",
     "loadFailed": "Impossible de charger les profils. Recharge la page dans un instant.",
@@ -302,7 +303,7 @@
       "connectIntro": "Avec ce code, {{name}} se connecte à son profil avec son propre compte. Sur son appareil, {{name}} ouvre Hodi, choisit <i>J’ai un code</i> sur la page Connexion et tape ces 8 caractères, puis choisit son e-mail et son mot de passe. <b>Le profil devient le sien</b>, avec toutes ses lectures.",
       "label": "Code",
       "qr": "QR du lien d’invitation",
-      "scan": "Ou scanne ce QR avec l’appareil photo du téléphone : Hodi s’ouvre avec le code déjà rempli. Valable 24 h, une seule fois.",
+      "scan": "Ou scanne ce QR avec l’appareil photo du téléphone : Hodi s’ouvre avec le code déjà rempli. Valable 24 h, une seule fois.",
       "copy": "Copier le lien",
       "copied": "Lien copié",
       "copiedButton": "Copié",
@@ -356,7 +357,7 @@
     "edit": "Modifier",
     "perDay": "{{time}} par jour",
     "noLimit": "Temps illimité",
-    "hm": "{{h}} h {{m}}",
+    "hm": "{{h}} h {{m}}",
     "range": "{{start}} – {{end}}",
     "notFound": "Ce profil n’existe plus.",
     "loadFailed": "Ses réglages n’ont pas pu être chargés. Réessaie dans un instant.",
@@ -421,7 +422,7 @@
     "backToProfiles": "Retour aux profils",
     "perDayCount": "{{count}} / jour",
     "channels": "Chaînes YouTube",
-    "devices": "Appareils",
+    "devices": "Connexion",
     "removeDevice": "Retirer",
     "removeDeviceLabel": "Retirer {{device}}",
     "deviceRemoved": "{{device}} retiré",
@@ -710,8 +711,8 @@
   },
   "resume": {
     "title": "Reprendre",
-    "left_one": "Il reste {{count}} min",
-    "left_other": "Il reste {{count}} min",
+    "left_one": "Il reste {{count}} min",
+    "left_other": "Il reste {{count}} min",
     "remove": "Retirer de Reprendre"
   },
   "saved": {
@@ -1044,14 +1045,14 @@
     "stars_one": "{{count}} étoile sur 3",
     "badges": {
       "early-bird": {
-        "rule": "Lu avant 7 h",
-        "text": "Les articles que tu lis avant 7 h du matin.",
+        "rule": "Lu avant 7 h",
+        "text": "Les articles que tu lis avant 7 h du matin.",
         "unit_one": "lecture",
         "unit_other": "lectures"
       },
       "night-owl": {
-        "rule": "Lu après 23 h",
-        "text": "Les articles que tu lis après 23 h.",
+        "rule": "Lu après 23 h",
+        "text": "Les articles que tu lis après 23 h.",
         "unit_one": "lecture",
         "unit_other": "lectures"
       },
@@ -1107,7 +1108,7 @@
     "newGrade": "Nouveau grade",
     "newBadge": "Nouveau badge",
     "levelN": "Niveau {{level}}",
-    "gradeText": "Tu passes au grade <b>{{name}}</b>. Le prochain, <b>{{next}}</b>, est dans {{points}} pts.",
+    "gradeText": "Tu passes au grade <b>{{name}}</b>. Le prochain, <b>{{next}}</b>, est dans {{points}} pts.",
     "gradeTop": "Tu atteins <b>{{name}}</b>, le plus haut grade.",
     "next": "Suivant",
     "great": "Super !",
@@ -1378,8 +1379,8 @@
       "pluginsHint": "Ce que les plugins t’envoient, comme la réponse à une demande."
     },
     "data": {
-      "kb": "{{value}} Ko",
-      "mb": "{{value}} Mo",
+      "kb": "{{value}} Ko",
+      "mb": "{{value}} Mo",
       "clearedFreed": "Textes vidés ({{size}} libérés)",
       "cleared": "Textes vidés",
       "server": "Serveur",
@@ -1622,8 +1623,8 @@
   "hourCycle": {
     "label": "Format des heures",
     "hint": "Réglages, notifications, horaires",
-    "option24": "24 h",
-    "option12": "12 h",
+    "option24": "24 h",
+    "option12": "12 h",
     "example24": "21:00",
     "example12": "9:00 PM"
   },
@@ -1729,8 +1730,8 @@
       "message_one": "Le profil part de <i>Qui lit ?</i> sur cet appareil, mais le compte et les lectures restent intacts. <b>{{others}}</b> reste ici. Pour revenir plus tard, touche <i>Ajouter</i> et entre l’e-mail et le mot de passe du compte.",
       "message_other": "Le profil part de <i>Qui lit ?</i> sur cet appareil, mais le compte et les lectures restent intacts. <b>{{others}}</b> restent ici. Pour revenir plus tard, touche <i>Ajouter</i> et entre l’e-mail et le mot de passe du compte.",
       "messageAlone": "Cet appareil revient à la connexion. Le compte et les lectures restent intacts.",
-      "messageLast_one": "Plus aucun adulte ne sera connecté sur cet appareil : <b>{{young}}</b> quitte aussi <i>Qui lit ?</i>, faute de compte. L’appareil revient à la connexion, et les lectures restent intactes. Un adulte pourra le reconnecter quand il veut.",
-      "messageLast_other": "Plus aucun adulte ne sera connecté sur cet appareil : <b>{{young}}</b> quittent aussi <i>Qui lit ?</i>, faute de compte. L’appareil revient à la connexion, et les lectures restent intactes. Un adulte pourra le reconnecter quand il veut.",
+      "messageLast_one": "Plus aucun adulte ne sera connecté sur cet appareil : <b>{{young}}</b> quitte aussi <i>Qui lit ?</i> et se reconnectera avec son identifiant. L’appareil revient à la connexion, et les lectures restent intactes. Un adulte pourra le reconnecter quand il veut.",
+      "messageLast_other": "Plus aucun adulte ne sera connecté sur cet appareil : <b>{{young}}</b> quittent aussi <i>Qui lit ?</i> et se reconnecteront avec leur identifiant. L’appareil revient à la connexion, et les lectures restent intactes. Un adulte pourra le reconnecter quand il veut.",
       "button": "Se déconnecter"
     }
   },
@@ -1809,7 +1810,7 @@
       "install": "Autoriser et installer",
       "installAnyway": "Installer quand même",
       "errors": {
-        "too_big": "Ce fichier est trop gros (50 Mo au plus).",
+        "too_big": "Ce fichier est trop gros (50 Mo au plus).",
         "not_a_package": "Ce fichier n’est pas un plugin Hodi.",
         "invalid_manifest": "Ce plugin est mal décrit, il ne peut pas être installé.",
         "outdated_api": "Ce plugin a été fait pour une ancienne version de Hodi : installe sa nouvelle version.",
@@ -1821,7 +1822,7 @@
       "forAllHint": "Tous les profils peuvent s’en servir",
       "forAdminHint": "Les autres profils ne le voient pas",
       "dropHere": "Dépose le fichier ici",
-      "dropHint": ".hodi-plugin · 50 Mo max",
+      "dropHint": ".hodi-plugin · 50 Mo max",
       "update": "Mise à jour",
       "fromFile": "Installer depuis un fichier"
     },
@@ -1983,7 +1984,7 @@
       "intro": "Le serveur en totaux, comparé à la période d’avant. Le serveur compte, il ne regarde pas : jamais ce qu’une personne lit.",
       "period": "Période",
       "span": {
-        "days": "{{count}} j",
+        "days": "{{count}} j",
         "yearShort": "1 an",
         "all": "Tout",
         "year": "1 an"
@@ -2306,7 +2307,9 @@
       "failed": "Impossible de charger À traiter",
       "back": "Retour à À traiter",
       "noneTitle": "Rien à traiter",
-      "noneHint": "Choisis une demande dans la liste.",
+      "noneHint": "Une nouvelle demande s’ouvre ici.",
+      "pickTitle": "Choisis une demande",
+      "pickHint": "Elle s’ouvre ici, avec ses boutons.",
       "handled": "Traité le {{date}}",
       "source": {
         "kinds": {
@@ -2392,7 +2395,7 @@
         "textFeed": "Ce flux de <b>{{host}}</b> est bloqué, seul : le reste du site n’est pas touché, et plus personne ne pourra l’ajouter.",
         "erased_one": "Sa source quitte les listes de tous les comptes, avec tout ce qui en a été lu sur le serveur.",
         "erased_other": "Ses {{count}} sources quittent les listes de tous les comptes, avec tout ce qui en a été lu sur le serveur.",
-        "account": "Le compte qui l’a ajoutée est effacé avec tout ce qu’il contient, et son adresse est bloquée, sans que tu saches lequel.",
+        "account": "Le compte qui l’a ajoutée est effacé avec tout ce qu’il contient et les ados et enfants dont il est le seul parent, et son adresse est bloquée, sans que tu saches lequel.",
         "final": "<b>Ce qui est effacé ne revient pas</b> : <i>Débloquer</i> permet seulement de rajouter le site plus tard.",
         "failed": "Impossible de préparer le blocage. Réessaie dans un instant."
       }
@@ -2647,7 +2650,7 @@
     },
     "invitations": {
       "title": "{{from}} te demande d’être parent de {{name}}",
-      "text": "Si tu acceptes, tu as les mêmes droits que <b>{{from}}</b> sur <b>{{name}}</b> : ses sources, ses heures et son mot de passe.",
+      "text": "Si tu acceptes, tu as sur <b>{{name}}</b> les mêmes droits que son parent <b>{{from}}</b> : ses sources, ses heures et son mot de passe.",
       "accept": "Accepter",
       "refuse": "Refuser",
       "accepted": "Tu es parent de {{name}}",
@@ -2743,6 +2746,7 @@
   },
   "shareReport": {
     "button": "Signaler",
+    "reported": "Signalé",
     "label": "Signaler le partage de {{name}}",
     "title": "Signaler ce partage",
     "intro": "Seul l’admin du serveur le voit, sans que ton nom lui soit montré. Rien ne change pour <b>{{name}}</b> avant sa décision.",

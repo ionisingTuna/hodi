@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { after, before, describe, it } from 'node:test'
 import { createApp } from '../app.ts'
+import { CONFIG } from '../fixed-config.ts'
 import { hashPassword } from '../auth/password.ts'
 import type { Config } from '../config.ts'
 import { openDatabase } from '../db/database.ts'
@@ -184,6 +185,37 @@ describe('two families on one server', () => {
       (await json<{ people: { id: number }[] }>('/me/share-targets', cookie)).people.map(person => person.id)
     assert.deepEqual(await targets(martin), [martinTeen])
     assert.deepEqual(await targets(dupont), [])
+  })
+
+  it('sends a share only to someone offered or found by their @username, never to an id counted up', async () => {
+    const share = (to: unknown[]) => call('/me/shares', martin, 'POST', { articleId: 'nothing-yet', to })
+    // Claire's profile id, never offered to Marc nor found by him: refused before anything else.
+    assert.equal((await share([dupontAdmin])).status, 400)
+    assert.equal((await share([martinTeen, dupontAdmin])).status, 400)
+    // By her @username, as « Envoyer à… » finds her: reachable (the made-up article is what is missing then).
+    const handle = new UserAccountStore(db).byEmail(DUPONT)!.handle
+    assert.ok(handle)
+    assert.equal((await share([`@${handle}`])).status, 404)
+    assert.equal((await share([martinTeen])).status, 404)
+    // A long list of people in one share is refused too.
+    assert.equal((await share(Array.from({ length: 21 }, () => martinTeen))).status, 400)
+  })
+
+  // Each @username in a share is a lookup, counted with « Envoyer à… »'s: no share probes twenty names at a time.
+  it('counts every @username of a share against the lookups of a minute', async () => {
+    const handle = new UserAccountStore(db).byEmail(DUPONT)!.handle!
+    const share = () =>
+      call('/me/shares', martin, 'POST', {
+        articleId: 'nothing-yet',
+        to: Array.from({ length: CONFIG.shares.maxRecipients }, () => `@${handle}`)
+      })
+    const posts = Math.ceil(CONFIG.shares.lookupsPerMinute / CONFIG.shares.maxRecipients)
+    for (let index = 0; index < posts - 1; index++) assert.equal((await share()).status, 404)
+    const refused = await share()
+    assert.equal(refused.status, 429)
+    assert.deepEqual(await refused.json(), { error: 'too_many_requests' })
+    // The same count as « Envoyer à… »: its lookup is refused too, until the minute is over.
+    assert.equal((await call(`/me/share-targets/${handle}`, martin)).status, 429)
   })
 
   // Every screen Marc opens, signed in on his own device: nothing of Claire's in any answer, nothing of /server.

@@ -512,9 +512,8 @@ test('adds a source from the link of its site', async () => {
   await dialog.getByRole('combobox', { name: 'Thèmes de la source' }).click()
   await page.getByRole('option', { name: 'Monde' }).click()
   await dialog.getByRole('button', { name: 'Ajouter', exact: true }).click()
-  // The dialog stays open, empty, for another source.
-  await expect(dialog.getByRole('textbox', { name: 'Lien de la source à ajouter' })).toHaveValue('')
-  await dialog.getByRole('button', { name: 'Fermer' }).click()
+  // One link, one source: the dialog closes on its new card.
+  await expect(dialog).toBeHidden()
   await expect(page.getByRole('main').getByRole('heading', { level: 3, name: /Gamma/ })).toBeVisible()
 
   await page.goto('/')
