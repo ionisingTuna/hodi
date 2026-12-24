@@ -35,6 +35,12 @@
 </p>
 
 <p align="center">
+  <video src="assets/promo.mp4" controls width="720">
+    <a href="assets/promo.mp4">Watch the 8-second Hodi promo video</a>
+  </video>
+</p>
+
+<p align="center">
   <img alt="Hodi on a computer: the feed with an article open in the reader" src="docs/assets/screenshots/desktop.png" width="100%">
 </p>
 
